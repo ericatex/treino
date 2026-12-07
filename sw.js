@@ -1,4 +1,4 @@
-const CACHE = 'treino-tracker-v10';
+const CACHE = 'treino-tracker-v11';
 const ASSETS = [
   './',
   './index.html',

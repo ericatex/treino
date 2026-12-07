@@ -311,21 +311,21 @@ if (!CONFIGURADO) {
 <script>
 const TREINOS = {
   A: { dia:'Segunda-feira', foco:'Quadriceps · Peitorais · Dorsais · Core', ex:[
-    {nome:'Leg Press 45',equip:'Maquina',tipo:'reps'},{nome:'Cadeira Extensora',equip:'Maquina',tipo:'reps'},
-    {nome:'Mesa Flexora',equip:'Maquina',tipo:'reps'},{nome:'Elevacao Pelvica',equip:'Solo / Halter',tipo:'reps'},
-    {nome:'Supino Maquina',equip:'Maquina',tipo:'reps'},{nome:'Puxada Frontal',equip:'Cabo',tipo:'reps'},
+    {nome:'Leg Press 45',equip:'Maquina (anilhas)',tipo:'reps'},{nome:'Cadeira Extensora',equip:'Maquina',tipo:'reps'},
+    {nome:'Mesa Flexora',equip:'Maquina',tipo:'reps'},{nome:'Elevacao Pelvica',equip:'Maquina (RRX)',tipo:'reps'},
+    {nome:'Supino Maquina',equip:'Maquina',tipo:'reps'},{nome:'Puxada Frontal',equip:'Maquina',tipo:'reps'},
     {nome:'Desenvolvimento Ombro',equip:'Maquina',tipo:'reps'},{nome:'Prancha Abdominal',equip:'Solo',tipo:'tempo'}
   ]},
   B: { dia:'Quarta-feira', foco:'Gluteos · Posterior · Costas · Bracos · Core', ex:[
-    {nome:'Agachamento Goblet',equip:'Halter',tipo:'reps'},{nome:'Elevacao Pelvica',equip:'Solo / Halter',tipo:'reps'},
-    {nome:'Panturrilha em Pe',equip:'Maquina',tipo:'reps'},{nome:'Remada Sentada',equip:'Cabo',tipo:'reps'},
-    {nome:'Crucifixo Maquina',equip:'Maquina',tipo:'reps'},{nome:'Rosca Direta',equip:'Halteres',tipo:'reps'},
+    {nome:'Agachamento Goblet',equip:'Halter',tipo:'reps'},{nome:'Elevacao Pelvica',equip:'Maquina (RRX)',tipo:'reps'},
+    {nome:'Panturrilha em Pe',equip:'Maquina',tipo:'reps'},{nome:'Remada Sentada',equip:'Maquina',tipo:'reps'},
+    {nome:'Crucifixo Maquina',equip:'Maquina',tipo:'reps'},{nome:'Rosca Direta',equip:'Banco Scott / Halteres',tipo:'reps'},
     {nome:'Triceps no Cabo',equip:'Cabo / Barra reta',tipo:'reps'}
   ]},
   C: { dia:'Sexta-feira', foco:'Gluteos · Adutores · Posterior · Ombros · Core', ex:[
     {nome:'Afundo Alternado',equip:'Peso corporal',tipo:'reps/perna'},{nome:'Abdutora',equip:'Maquina',tipo:'reps'},
     {nome:'Adutora',equip:'Maquina',tipo:'reps'},{nome:'Stiff com Halteres',equip:'Halteres',tipo:'reps'},
-    {nome:'Pulldown com Triangulo',equip:'Cabo',tipo:'reps'},{nome:'Elevacao Lateral',equip:'Halteres',tipo:'reps'},
+    {nome:'Pulldown com Triangulo',equip:'Cabo',tipo:'reps'},{nome:'Elevacao Lateral',equip:'Maquina / Halteres',tipo:'reps'},
     {nome:'Face Pull no Cabo',equip:'Cabo / Corda',tipo:'reps'},{nome:'Gluteo no Cabo (Coice)',equip:'Cabo / Caneleira',tipo:'reps/perna'},{nome:'Dead Bug',equip:'Solo',tipo:'reps/lado'}
   ]}
 };
@@ -388,23 +388,23 @@ var EX_INFO = {
   'Leg Press 45': { descanso: 90, dicas: ['Posicione os pes na plataforma na largura dos ombros, com os pes levemente apontados para fora.','Desca a plataforma flexionando os joelhos ate ~90°, mantendo a lombar apoiada no encosto.','Empurre com toda a planta do pe, sem travar os joelhos no topo.'], atencao: 'Nao tire a lombar do encosto. Nao trave os joelhos na extensao completa.' },
   'Cadeira Extensora': { descanso: 60, dicas: ['Ajuste o encosto para que os joelhos fiquem alinhados com o eixo da maquina.','Estenda as pernas completamente, contraindo o quadriceps no topo por 1 segundo.','Desca controlando (2-3 segundos na fase excentrica).'], atencao: 'Nao use impulso. Evite hiperextender os joelhos.' },
   'Mesa Flexora': { descanso: 60, dicas: ['Deite de brucos com o rolo na altura dos tornozelos (logo acima do calcanhar).','Flexione os joelhos levando os calcanhares em direcao aos gluteos.','Desca devagar sem soltar o peso de vez.'], atencao: 'Nao levante o quadril do apoio. Mantenha o abdomen contraido.' },
-  'Elevacao Pelvica': { descanso: 60, dicas: ['Deite de costas, joelhos flexionados, pes apoiados no chao na largura do quadril.','Eleve o quadril contraindo fortemente os gluteos ate formar uma linha reta joelhos-quadril-ombros.','Segure 2 segundos no topo. Semanas 3-4: adicione um halter sobre o quadril.'], atencao: 'Nao hiperextenda a lombar. O movimento vem dos gluteos, nao da lombar.' },
+  'Elevacao Pelvica': { descanso: 60, dicas: ['Apoie as costas (altura das escapulas) no banco, pes na plataforma na largura do quadril e o rolo acolchoado sobre a dobra do quadril.','Empurre o quadril para cima contraindo fortemente os gluteos ate formar uma linha reta joelhos-quadril-ombros.','Segure 2 segundos no topo e desca devagar. Comece so com o rolo; adicione anilhas aos poucos (semanas 3-4).'], atencao: 'Nao hiperextenda a lombar. O movimento vem dos gluteos, nao da lombar.' },
   'Supino Maquina': { descanso: 90, dicas: ['Sente-se com as costas apoiadas e as maos na altura do peito.','Empurre as manoplas a frente estendendo os bracos (sem travar cotovelos).','Retorne devagar ate sentir um leve alongamento no peito.'], atencao: 'Nao arquee excessivamente as costas. Mantenha as escapulas retraidas.' },
   'Puxada Frontal': { descanso: 90, dicas: ['Segure a barra com pegada pronada (palmas para frente), um pouco mais larga que os ombros.','Puxe a barra ate a altura do queixo/clavicula, levando os cotovelos para baixo e para tras.','Retorne controlando, sentindo o alongamento nos dorsais.'], atencao: 'Nao puxe atras do pescoco. Evite inclinar o tronco excessivamente.' },
   'Desenvolvimento Ombro': { descanso: 60, dicas: ['Sente-se com costas apoiadas, cotovelos a ~90° na posicao inicial.','Empurre as manoplas para cima, estendendo os bracos sem travar os cotovelos.','Desca controlando ate os cotovelos voltarem a 90°.'], atencao: 'Nao arque a lombar. Mantenha o core contraido durante todo o movimento.' },
   'Prancha Abdominal': { descanso: 60, dicas: ['Apoie antebracos e pontas dos pes no solo, corpo em linha reta.','Contraia abdomen e gluteos. Olhe para o chao (pescoco neutro).','Mantenha a posicao pelo tempo indicado sem deixar o quadril cair ou subir.'], atencao: 'Nao deixe o quadril ceder (cair) nem empinar. Respire normalmente.' },
   'Agachamento Goblet': { descanso: 90, dicas: ['Segure um halter na vertical junto ao peito, com ambas as maos na parte superior.','Agache empurrando o quadril para tras e os joelhos para fora, ate as coxas ficarem paralelas ao chao.','Suba empurrando o chao com toda a planta do pe, mantendo o tronco ereto.'], atencao: 'Nao deixe os joelhos colapsarem para dentro. Mantenha o peito aberto e o halter junto ao corpo.' },
   'Panturrilha em Pe': { descanso: 60, dicas: ['Posicione os ombros sob as almofadas, pontas dos pes na plataforma.','Suba na ponta dos pes o mais alto possivel, contraindo as panturrilhas por 1 segundo.','Desca abaixo da plataforma para um alongamento completo (2-3s na descida).'], atencao: 'Nao faca movimentos rapidos e curtos. Amplitude completa e essencial.' },
-  'Remada Sentada': { descanso: 90, dicas: ['Sente-se com os pes apoiados na plataforma, joelhos levemente flexionados.','Puxe o triangulo/barra em direcao ao abdomen, apertando as escapulas atras.','Retorne estendendo os bracos de forma controlada, sem curvar a coluna.'], atencao: 'Nao balance o tronco para gerar impulso. Mantenha o peito aberto.' },
+  'Remada Sentada': { descanso: 90, dicas: ['Ajuste o banco para as manoplas ficarem na altura do peito; apoie o peito no encosto e os pes na plataforma.','Puxe as manoplas em direcao ao abdomen, apertando as escapulas atras.','Retorne estendendo os bracos de forma controlada, sem curvar a coluna.'], atencao: 'Nao balance o tronco para gerar impulso. Mantenha o peito aberto.' },
   'Crucifixo Maquina': { descanso: 60, dicas: ['Sente-se com as costas apoiadas, bracos abertos na altura do peito segurando as manoplas.','Feche os bracos a frente unindo as manoplas, contraindo o peito.','Abra controlando ate sentir um leve alongamento no peito.'], atencao: 'Nao use carga excessiva que comprometa a amplitude. Cotovelos levemente flexionados.' },
-  'Rosca Direta': { descanso: 60, dicas: ['Em pe, halteres ao lado do corpo com palmas para frente.','Flexione os cotovelos levando os halteres em direcao aos ombros.','Desca controlando (2-3 segundos). Mantenha os cotovelos fixos ao lado do corpo.'], atencao: 'Nao balance o tronco. Se precisar de impulso, o peso esta pesado demais.' },
+  'Rosca Direta': { descanso: 60, dicas: ['No banco Scott, sente-se com a parte de tras dos bracos apoiada no suporte inclinado (ou em pe, com halteres ao lado do corpo).','Flexione os cotovelos levando a barra/halteres em direcao aos ombros.','Desca controlando (2-3 segundos), sem estender os cotovelos de vez no final.'], atencao: 'Nao balance o tronco. Se precisar de impulso, o peso esta pesado demais.' },
   'Triceps no Cabo': { descanso: 60, dicas: ['Em pe, de frente para o cabo, segure a barra reta ou corda na altura do peito.','Estenda os cotovelos empurrando para baixo, mantendo os cotovelos fixos ao lado do corpo.','Retorne ate os antebracos ficarem paralelos ao chao.'], atencao: 'Nao abra os cotovelos. Nao use o peso do corpo para empurrar.' },
   'Afundo Alternado': { descanso: 90, dicas: ['Em pe, de um passo largo a frente. Flexione ambos os joelhos ate ~90°.','O joelho de tras quase toca o chao. O joelho da frente nao ultrapassa a ponta do pe.','Empurre o chao com o pe da frente para voltar a posicao inicial. Alterne as pernas.'], atencao: 'Nao de passos curtos. Mantenha o tronco ereto e o core contraido.' },
   'Abdutora': { descanso: 60, dicas: ['Sente-se na maquina com as pernas dentro das almofadas.','Abra as pernas contra a resistencia, apertando os gluteos na abertura maxima.','Retorne controlando. Nao solte o peso de vez.'], atencao: 'Nao use impulso. Foque na contracao do gluteo medio.' },
   'Adutora': { descanso: 60, dicas: ['Sente-se na maquina com as pernas por fora das almofadas.','Feche as pernas contra a resistencia, contraindo a parte interna das coxas.','Retorne controlando sem soltar o peso.'], atencao: 'Nao incline o tronco. Mantenha as costas apoiadas.' },
   'Stiff com Halteres': { descanso: 90, dicas: ['Em pe, halteres a frente das coxas. Pes na largura do quadril.','Incline o tronco empurrando o quadril para tras, deslizando os halteres pelas coxas. Joelhos levemente flexionados.','Desca ate sentir o alongamento nos isquiotibiais. Suba contraindo gluteos.'], atencao: 'Nao arredonde as costas. O movimento e de quadril (hip hinge), nao de lombar.' },
   'Pulldown com Triangulo': { descanso: 90, dicas: ['Segure o triangulo (pegada neutra), sente-se com coxas fixas sob a almofada.','Puxe o triangulo em direcao ao peito, apertando as escapulas.','Retorne controlando ate os bracos estendidos.'], atencao: 'Nao incline excessivamente o tronco. Foque nos dorsais.' },
-  'Elevacao Lateral': { descanso: 60, dicas: ['Em pe, halteres ao lado do corpo, cotovelos levemente flexionados.','Levante os bracos lateralmente ate a altura dos ombros (formando um T).','Desca devagar (3 segundos). Use pesos leves — forma perfeita e prioridade.'], atencao: 'Nao suba acima dos ombros. Nao use impulso com o tronco.' },
+  'Elevacao Lateral': { descanso: 60, dicas: ['Na maquina: ajuste o banco para os cotovelos ficarem na altura do eixo. Com halteres: em pe, cotovelos levemente flexionados.','Levante os bracos lateralmente ate a altura dos ombros (formando um T).','Desca devagar (3 segundos). Use pesos leves — forma perfeita e prioridade.'], atencao: 'Nao suba acima dos ombros. Nao use impulso com o tronco.' },
   'Face Pull no Cabo': { descanso: 60, dicas: ['Cabo posicionado na altura do rosto, com corda como acessorio.','Puxe a corda em direcao ao rosto, abrindo os cotovelos para fora e apertando as escapulas.','Retorne controlando. Excelente para postura e saude dos ombros.'], atencao: 'Nao use carga pesada. Foco na contracao do deltoide posterior e trapezio medio.' },
   'Gluteo no Cabo (Coice)': { descanso: 60, dicas: ['Prenda a caneleira no cabo baixo, fique de frente para a maquina e apoie as maos na estrutura.','Estenda a perna para tras contraindo o gluteo, mantendo o tronco estavel e levemente inclinado.','Retorne controlando, sem deixar as anilhas baterem. Complete as repeticoes e troque de perna.'], atencao: 'Nao hiperextenda a lombar — o movimento termina na extensao do quadril, nao nas costas.' },
   'Dead Bug': { descanso: 60, dicas: ['Deite de costas, bracos estendidos para o teto, joelhos a 90°.','Estenda simultaneamente o braco direito para tras e a perna esquerda a frente.','Mantenha a lombar pressionada no solo o tempo todo. Volte e alterne.'], atencao: 'Se a lombar descolar do chao, reduza a amplitude. Movimento lento e controlado.' }
@@ -1254,7 +1254,7 @@ function renderHistorico() {
     }
     html += '</div>';
   });
-  html += '<div style="text-align:center;font-size:10px;color:var(--faint);margin-top:18px">versao v10</div>';
+  html += '<div style="text-align:center;font-size:10px;color:var(--faint);margin-top:18px">versao v11</div>';
   html += '</div>';
   return html;
 }
