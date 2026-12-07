@@ -940,9 +940,35 @@ function renderWarmup() {
     'Elevacao pelvica no solo — 12x',
     'Circulos de braco — 15/direcao'
   ];
-  var totalItems = 2 + MOB.length;
+  var ATIV_DIA = {
+    A: { foco: 'pernas, gluteo, peito, costas e ombro', itens: [
+      ['Ponte de gluteo com pausa de 2s — 12x', 'gluteo'],
+      ['Abducao de quadril deitada de lado — 10/lado', 'gluteo medio'],
+      ['Agachamento corporal com pausa de 3s embaixo — 8x', 'quadriceps'],
+      ['Retracao escapular em pe (juntar as omoplatas) — 12x', 'costas'],
+      ['Rotacao externa de ombro, cotovelo a 90° sem carga — 10/lado', 'ombro']
+    ] },
+    B: { foco: 'gluteo, panturrilha, costas, peito e bracos', itens: [
+      ['Ponte de gluteo com pausa de 2s — 12x', 'gluteo'],
+      ['Agachamento goblet com halter leve (2-3 kg) — 8x', 'pernas'],
+      ['Elevacao de calcanhares em pe — 15x', 'panturrilha'],
+      ['Gato-camelo — 8x', 'coluna'],
+      ['Retracao escapular em pe (juntar as omoplatas) — 12x', 'costas']
+    ] },
+    C: { foco: 'posterior de coxa, gluteo, abdutores/adutores e ombro', itens: [
+      ['Bom-dia sem carga (quadril para tras, costas retas) — 10x', 'posterior'],
+      ['Passada para tras alternada — 6/perna', 'quadriceps e gluteo'],
+      ['Abducao de quadril deitada de lado — 10/lado', 'gluteo medio'],
+      ['Rotacao externa de ombro, cotovelo a 90° sem carga — 10/lado', 'ombro'],
+      ['Retracao escapular em pe (juntar as omoplatas) — 12x', 'costas']
+    ] }
+  };
+  var ATIV = (activeSession && ATIV_DIA[activeSession.treino]) ? ATIV_DIA[activeSession.treino] : null;
+  var ATIV_ITENS = ATIV ? ATIV.itens : [];
+  var totalItems = 2 + MOB.length + ATIV_ITENS.length;
   var totalChecked = (warmupChecks['cardio'] ? 1 : 0)
     + MOB.filter(function(_,i) { return warmupChecks['mob_'+i]; }).length
+    + ATIV_ITENS.filter(function(_,i) { return warmupChecks['ativ_'+i]; }).length
     + (warmupChecks['especifico'] ? 1 : 0);
   var allDone = totalChecked === totalItems;
 
@@ -981,9 +1007,25 @@ function renderWarmup() {
     });
     html += '</div>';
 
+    // Ativacao do dia
+    if (ATIV) {
+      html += '<div class="wm-section">';
+      html += '<div class="wm-section-title">ATIVACAO DO TREINO ' + activeSession.treino + ' &mdash; 3-4 MIN</div>';
+      html += '<div style="font-size:11px;color:var(--muted);margin:-2px 0 6px">Foco de hoje: ' + ATIV.foco + '</div>';
+      ATIV_ITENS.forEach(function(it, i) {
+        var chk = warmupChecks['ativ_'+i];
+        html += '<div class="wm-item">';
+        html += '<div class="wm-check' + (chk?' checked':'') + '" onclick="toggleWarmupItem(\'ativ_'+i+'\')">' + (chk?'&#10003;':'') + '</div>';
+        html += '<div class="wm-item-text' + (chk?' checked':'') + '">' + it[0] + '</div>';
+        html += '<div class="wm-item-tag">' + it[1] + '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
     // Especifico
     html += '<div class="wm-section">';
-    html += '<div class="wm-section-title">AQUECIMENTO ESPECIFICO</div>';
+    html += '<div class="wm-section-title">AQUECIMENTO DE CARGA</div>';
     html += '<div class="wm-item">';
     html += '<div class="wm-check' + (warmupChecks['especifico']?' checked':'') + '" onclick="toggleWarmupItem(\'especifico\')">' + (warmupChecks['especifico']?'&#10003;':'') + '</div>';
     html += '<div class="wm-item-text' + (warmupChecks['especifico']?' checked':'') + '">1-2 series de 6-8 reps com 50% da carga antes de cada exercicio composto</div>';
@@ -1254,7 +1296,7 @@ function renderHistorico() {
     }
     html += '</div>';
   });
-  html += '<div style="text-align:center;font-size:10px;color:var(--faint);margin-top:18px">versao v11</div>';
+  html += '<div style="text-align:center;font-size:10px;color:var(--faint);margin-top:18px">versao v12</div>';
   html += '</div>';
   return html;
 }
