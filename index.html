@@ -378,6 +378,25 @@ var openExIdx = 0;
 var openSerieIdx = {};
 var confirming = false;
 var expandedHist = null;
+var MOB_IMGS = [
+  [['img/balanco_dir.gif','Direita'],['img/balanco_esq.gif','Esquerda']],
+  [['img/agach.gif']],
+  [['img/afundo_dir.gif','Direito'],['img/afundo_esq.gif','Esquerdo']],
+  [['img/circ_quadril.gif']],
+  [['img/ponte.gif']],
+  [['img/circ_braco.gif']]
+];
+function imgsHtml(imgs, alt, chk) {
+  var dois = imgs.length > 1;
+  var h = '<div style="display:flex;justify-content:center;gap:10px;width:100%;padding:6px 0 2px;opacity:' + (chk?'0.35':'1') + ';transition:opacity .3s">';
+  imgs.forEach(function(g) {
+    h += '<div style="text-align:center;max-width:' + (dois?'48':'100') + '%">';
+    h += '<img src="' + g[0] + '" alt="' + alt + '" loading="lazy" style="display:block;max-width:100%;width:auto;height:auto;max-height:' + (dois?'150':'190') + 'px;background:#fff;border-radius:10px;margin:0 auto">';
+    if (g[1]) h += '<div style="font-size:10px;color:var(--muted);margin-top:3px">' + g[1] + '</div>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
 var ATIV_IMGS = {
   ponte: [['img/ponte.gif']],
   abducao: [['img/abducao_dir.gif','Direito'],['img/abducao_esq.gif','Esquerdo']],
@@ -393,9 +412,13 @@ var ATIV_IMGS = {
 // Pre-carrega as animacoes (uma vez, com internet) para ficarem disponiveis offline na academia
 setTimeout(function() {
   try {
-    if (navigator.onLine) Object.keys(ATIV_IMGS).forEach(function(k) {
-      ATIV_IMGS[k].forEach(function(g) { var im = new Image(); im.src = g[0]; });
-    });
+    var c = navigator.connection;
+    if (navigator.onLine && !(c && c.saveData)) {
+      var todas = [];
+      Object.keys(ATIV_IMGS).forEach(function(k) { todas = todas.concat(ATIV_IMGS[k]); });
+      MOB_IMGS.forEach(function(a) { todas = todas.concat(a); });
+      todas.forEach(function(g) { var im = new Image(); im.src = g[0]; });
+    }
   } catch (e) {}
 }, 6000);
 var warmupOpen = true;
@@ -944,14 +967,6 @@ function leveToggle(k) {
 }
 
 function renderWarmup() {
-  var GIFS = [
-    '<svg viewBox="0 0 64 74" xmlns="http://www.w3.org/2000/svg" width="80" height="80"><circle cx="32" cy="8" r="6" stroke="#60A5FA" stroke-width="2" fill="#181818"/><line x1="32" y1="14" x2="32" y2="36" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="22" x2="20" y2="30" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="22" x2="44" y2="30" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="36" x2="38" y2="54" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="38" y1="54" x2="40" y2="68" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" values="-35 32 36;45 32 36;-35 32 36" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><line x1="32" y1="36" x2="26" y2="54" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/><line x1="26" y1="54" x2="22" y2="68" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/></g></svg>',
-    '<svg viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" width="80" height="80"><circle cx="32" cy="10" r="6" stroke="#60A5FA" stroke-width="2" fill="#181818"/><line x1="32" y1="16" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="x2" values="32;30;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y2" values="32;44;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/></line><line stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="x1" values="32;30;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y1" values="22;30;22" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="x2" values="12;4;12" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y2" values="20;28;20" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/></line><line stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="x1" values="32;30;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y1" values="22;30;22" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="x2" values="52;60;52" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y2" values="20;28;20" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/></line><line stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="x1" values="32;30;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y1" values="32;44;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="x2" values="24;14;24" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y2" values="48;54;48" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/></line><line stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="x1" values="24;14;24" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y1" values="48;54;48" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="x2" values="22;14;22" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y2" values="62;62;62" dur="2s" repeatCount="indefinite"/></line><line stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="x1" values="32;30;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y1" values="32;44;32" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="x2" values="40;48;40" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y2" values="48;54;48" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/></line><line stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="x1" values="40;48;40" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y1" values="48;54;48" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="x2" values="42;50;42" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/><animate attributeName="y2" values="62;62;62" dur="2s" repeatCount="indefinite"/></line><line x1="6" y1="66" x2="58" y2="66" stroke="#60A5FA" stroke-width="1" opacity="0.2"/></svg>',
-    '<svg viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" width="80" height="80"><line x1="32" y1="30" x2="42" y2="46" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="42" y1="46" x2="46" y2="60" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="30" x2="20" y2="50" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="20" y1="50" x2="16" y2="62" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" values="-22 32 30;22 32 30;-22 32 30" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><circle cx="32" cy="8" r="6" stroke="#60A5FA" stroke-width="2" fill="#181818"/><line x1="32" y1="14" x2="32" y2="30" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="20" x2="8" y2="22" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="20" x2="56" y2="22" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/></g></svg>',
-    '<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" width="80" height="80"><line x1="32" y1="38" x2="24" y2="60" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="38" x2="40" y2="60" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="translate" values="0 0;4.24 4.24;6 0;4.24 -4.24;0 -6;-4.24 -4.24;-6 0;-4.24 4.24;0 0" dur="2s" repeatCount="indefinite" calcMode="linear"/><circle cx="32" cy="8" r="6" stroke="#60A5FA" stroke-width="2" fill="#181818"/><line x1="32" y1="14" x2="32" y2="38" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="22" x2="16" y2="30" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="22" x2="48" y2="30" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/></g></svg>',
-    '<svg viewBox="0 0 72 62" xmlns="http://www.w3.org/2000/svg" width="90" height="75"><line x1="2" y1="56" x2="70" y2="56" stroke="#60A5FA" stroke-width="1" opacity="0.2"/><circle cx="9" cy="50" r="6" stroke="#60A5FA" stroke-width="2" fill="#181818"/><line x1="15" y1="50" x2="8" y2="56" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="15" y1="50" x2="24" y2="56" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="15" y1="50" x2="32" y2="50" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="y2" values="50;28;50" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/></line><line x1="32" y1="50" x2="52" y2="44" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><animate attributeName="y1" values="50;28;50" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/></line><line x1="52" y1="44" x2="56" y2="56" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/></svg>',
-    '<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" width="80" height="80"><circle cx="32" cy="8" r="6" stroke="#60A5FA" stroke-width="2" fill="#181818"/><line x1="32" y1="14" x2="32" y2="44" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="44" x2="25" y2="60" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="44" x2="39" y2="60" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="22" x2="16" y2="32" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" values="0 32 22;360 32 22" dur="2s" repeatCount="indefinite" calcMode="linear"/><line x1="32" y1="22" x2="52" y2="14" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/></g></svg>'
-  ];
   var MOB = [
     'Balanco de perna — 10/perna',
     'Agachamento corporal — 10x',
@@ -1022,7 +1037,7 @@ function renderWarmup() {
       html += '<div class="wm-check' + (chk?' checked':'') + '" onclick="toggleWarmupItem(\'mob_'+i+'\')" style="flex-shrink:0">' + (chk?'&#10003;':'') + '</div>';
       html += '<div class="wm-item-text' + (chk?' checked':'') + '" style="flex:1;font-weight:600">' + item + '</div>';
       html += '</div>';
-      html += '<div style="display:flex;justify-content:center;width:100%;padding:6px 0 2px;opacity:' + (chk?'0.25':'1') + ';transition:opacity .3s">' + GIFS[i] + '</div>';
+      html += imgsHtml(MOB_IMGS[i], item, chk);
       html += '</div>';
     });
     html += '</div>';
@@ -1040,18 +1055,7 @@ function renderWarmup() {
         html += '<div class="wm-item-text' + (chk?' checked':'') + '" style="flex:1;font-weight:600">' + it[0] + '</div>';
         html += '<div class="wm-item-tag">' + it[1] + '</div>';
         html += '</div>';
-        var imgs = ATIV_IMGS[it[2]];
-        if (imgs) {
-          var dois = imgs.length > 1;
-          html += '<div style="display:flex;justify-content:center;gap:10px;width:100%;padding:6px 0 2px;opacity:' + (chk?'0.35':'1') + ';transition:opacity .3s">';
-          imgs.forEach(function(g) {
-            html += '<div style="text-align:center;max-width:' + (dois?'48':'100') + '%">';
-            html += '<img src="' + g[0] + '" alt="' + it[0] + '" loading="lazy" style="display:block;max-width:100%;width:auto;height:auto;max-height:' + (dois?'150':'190') + 'px;background:#fff;border-radius:10px;margin:0 auto">';
-            if (g[1]) html += '<div style="font-size:10px;color:var(--muted);margin-top:3px">' + g[1] + '</div>';
-            html += '</div>';
-          });
-          html += '</div>';
-        }
+        if (ATIV_IMGS[it[2]]) html += imgsHtml(ATIV_IMGS[it[2]], it[0], chk);
         html += '</div>';
       });
       html += '</div>';
@@ -1330,7 +1334,7 @@ function renderHistorico() {
     }
     html += '</div>';
   });
-  html += '<div style="text-align:center;font-size:10px;color:var(--faint);margin-top:18px">versao v14</div>';
+  html += '<div style="text-align:center;font-size:10px;color:var(--faint);margin-top:18px">versao v15</div>';
   html += '</div>';
   return html;
 }
